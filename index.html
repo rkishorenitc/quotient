@@ -334,7 +334,7 @@ ol.refs{padding-left:1.2em;font-size:15px}ol.refs li{margin-bottom:8px;max-width
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);border-top:1px solid var(--rule);padding-block:24px}
 .foot a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--teal)}.heart{color:#c0392b}
 </style>
-<footer class="band foot"><span>Quotient · an informed estimate, not a clinical assessment</span><span>Made with <span class="heart" aria-label="love">♥</span> by <a href="https://rkthsharma.netlify.app" target="_blank" rel="noopener">rkthsharma.netlify.app</a></span></footer>
+<footer class="band foot" id="foot"><span>Quotient · an informed estimate, not a clinical assessment</span><span>Made with <span class="heart" aria-label="love">♥</span> by <a href="https://rkthsharma.netlify.app" target="_blank" rel="noopener">rkthsharma.netlify.app</a></span></footer>
 
 <script id="core">
 /* ---------- core: items, generators, scoring (pure, testable) ---------- */
@@ -492,7 +492,7 @@ let st=null, tick=null;
 /* intro demo matrix */
 const demo=C.buildMatrix({seed:31,r:{count:['prog'],shape:['dist',1]}});$('#demo').innerHTML=C.matrixSVG(demo,false);
 
-function show(id){['hub','intro','test','results','run','out'].forEach(s=>$('#'+s).hidden=s!==id);if(id==='hub'&&window.onHub)window.onHub();$('#method').hidden=id!=='results';window.scrollTo(0,0)}
+function show(id){['hub','intro','test','results','run','out'].forEach(s=>$('#'+s).hidden=s!==id);$('#foot').hidden=id!=='hub';if(id==='hub'&&window.onHub)window.onHub();$('#method').hidden=id!=='results';window.scrollTo(0,0)}
 function start(){st={i:0,resp:Array(N).fill(null),times:Array(N).fill(0),t0:Date.now(),it0:0,sel:null,partShown:{}};
   show('test');clearInterval(tick);tick=setInterval(clock,1000);clock();render()}
 function clock(){if(!st)return;const left=LIMIT-(Date.now()-st.t0);if(left<=0){finish(true);return}
