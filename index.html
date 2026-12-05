@@ -23,7 +23,7 @@
    PICTURE: a live 3x3 reasoning matrix; on results, the normal curve with your score
    COLOUR and TYPE: white paper, ink, one deep teal; Libre Caslon titles + Inter
    LAYOUT: one calm column for the test, wide report bands for results */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7ecec);--mute:light-dark(#5b6168,#9aa6a8);--rule:light-dark(#dfe2e5,#25313a);--teal:light-dark(#0b5d63,#5cc2c4);--tint:light-dark(#e8f2f2,#123033);--paper:light-dark(#f6f7f8,#121c1f);--bad:light-dark(#9b2c2c,#f19b9b)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7ecec);--mute:light-dark(#5b6168,#9aa6a8);--rule:light-dark(#dfe2e5,#25313a);--teal:light-dark(#0b5d63,#5cc2c4);--tint:light-dark(#e8f2f2,#123033);--paper:light-dark(#f6f7f8,#121c1f);--bad:light-dark(#9b2c2c,#f19b9b);--rose:light-dark(#a33b5c,#f08fae);--indigo:light-dark(#3a4aa0,#a9b4f5);--itint:light-dark(#eceefa,#1c2140);--rtint:light-dark(#f9ebf0,#3a1a26);--deep:light-dark(#0b4a4f,#0a2a2e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -43,7 +43,7 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--teal)}
 
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px;border-bottom:1px solid var(--rule)}
-.mark{font-family:"Libre Caslon Text",serif;font-size:20px}.mark b{color:var(--teal);font-weight:700}
+.mark{font-family:"Libre Caslon Text",serif;font-size:20px;background:none;border:0;color:var(--ink);cursor:pointer;min-height:44px;padding:0}.mark b{color:var(--teal);font-weight:700}
 .top nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px}.top nav a{text-decoration:none;color:var(--mute)}
 .theme{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
 .theme svg{width:20px;height:20px}.theme .sun{display:none}:root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}
@@ -51,9 +51,84 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--teal)}
 @media(max-width:420px){.top nav{gap:12px}.top nav a[href="#refs"]{display:none}}
 </style>
 <header class="band top">
-  <div class="mark"><b>Q</b>uotient</div>
+  <button class="mark" id="home" aria-label="Quotient home"><b>Q</b>uotient</button>
   <nav><button class="theme" id="theme" aria-label="Switch between light and dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></nav>
 </header>
+
+<style>.col{max-width:620px;margin:0 auto}.btn.w{width:100%}</style>
+<style>
+#hub{padding:0}
+.hhero{background:var(--deep);color:#f2f7f7;padding:clamp(32px,6vw,72px) max(5vw,16px) clamp(56px,8vw,96px);position:relative;overflow:hidden}
+.hhero .in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hhero h1{font-size:clamp(34px,6.4vw,58px);color:#fff;margin-bottom:14px}
+.hhero h1 em{font-style:italic;color:#9fe0dd}
+.hhero p{color:#c9dede;font-size:17px;max-width:44ch;margin-bottom:22px}
+.hhero .go{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0b4a4f;border:0;border-radius:99px;min-height:52px;padding:0 24px;font:600 16px Inter;cursor:pointer}
+.hhero .go:focus-visible{outline:3px solid #9fe0dd;outline-offset:3px}
+.hhero svg.art{width:100%;max-width:440px;height:auto;display:block;margin-left:auto;overflow:visible}
+.hhero .grain{position:absolute;inset:0;opacity:.07;pointer-events:none;background:radial-gradient(circle at 80% 20%,#fff 0,transparent 45%),radial-gradient(circle at 10% 90%,#5cc2c4 0,transparent 40%)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hhero .b1{animation:bob 6s ease-in-out infinite}.hhero .b2{animation:bob 6s ease-in-out -2s infinite}.hhero .b3{animation:bob 6s ease-in-out -4s infinite}
+.tests{max-width:1080px;margin:-44px auto 0;padding:0 max(5vw,16px);position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tc{display:flex;flex-direction:column;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:18px;padding:0;overflow:hidden;cursor:pointer;font:inherit;box-shadow:0 10px 30px -18px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s}
+.tc:hover{transform:translateY(-3px);box-shadow:0 18px 36px -18px rgba(0,0,0,.4)}
+.tc:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.tc .pic{height:118px;display:grid;place-items:center;background:var(--c2)}.tc .pic svg{height:84px;width:auto}
+.tc .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tc h3{font-size:22px;margin:0}.tc .d{font-size:15px;color:var(--mute);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips span{font-size:12px;font-weight:600;color:var(--c1);background:var(--c2);border-radius:99px;padding:4px 10px;white-space:nowrap}
+.tc .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px;font-size:14px}
+.tc .last{color:var(--mute)}.tc .last b{color:var(--ink)}.tc .cta{font-weight:700;color:var(--c1);white-space:nowrap}
+.t1{--c1:var(--teal);--c2:var(--tint)}.t2{--c1:var(--indigo);--c2:var(--itint)}.t3{--c1:var(--rose);--c2:var(--rtint)}
+.trust{max-width:1080px;margin:0 auto;padding:clamp(32px,5vw,56px) max(5vw,16px) 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.trust div{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}.trust svg{width:40px;height:40px}
+.trust b{display:block;font-size:15px}.trust span{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.hhero .in{grid-template-columns:1fr}.hhero svg.art{margin:6px auto 0;max-width:340px}.tests{grid-template-columns:1fr;margin-top:-36px}.trust{grid-template-columns:1fr}
+ .tc{flex-direction:row}.tc .pic{width:96px;height:auto;flex:none}.tc .pic svg{height:56px}.tc h3{font-size:19px}}
+@media(max-width:820px){.hhero p{font-size:16px}}
+</style>
+<section id="hub">
+  <div class="hhero"><div class="grain"></div><div class="in">
+    <div>
+      <h1>Measure how you <em>think</em>, who you <em>are</em> and how you <em>love</em>.</h1>
+      <p>Three short assessments built on peer-reviewed instruments, scored with published methods and explained in plain language.</p>
+      <button class="go" id="goTop">Start with reasoning <span aria-hidden="true">→</span></button>
+    </div>
+    <svg class="art" viewBox="0 0 440 300" aria-hidden="true">
+      <g class="b1"><g transform="rotate(-9 110 160)"><rect x="30" y="50" width="160" height="210" rx="16" fill="#0f7a80"/><rect x="30" y="50" width="160" height="210" rx="16" fill="none" stroke="#ffffff" stroke-opacity=".15"/>
+        <g fill="#fff"><rect x="58" y="88" width="30" height="30" rx="7"/><rect x="95" y="88" width="30" height="30" rx="7" opacity=".4"/><rect x="132" y="88" width="30" height="30" rx="7" opacity=".4"/><rect x="58" y="125" width="30" height="30" rx="7" opacity=".4"/><rect x="95" y="125" width="30" height="30" rx="7"/><rect x="132" y="125" width="30" height="30" rx="7" opacity=".4"/><rect x="58" y="162" width="30" height="30" rx="7" opacity=".4"/><rect x="95" y="162" width="30" height="30" rx="7" opacity=".4"/></g>
+        <rect x="133" y="163" width="28" height="28" rx="7" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 4"/><rect x="58" y="214" width="70" height="8" rx="4" fill="#fff" opacity=".5"/></g></g>
+      <g class="b2"><g transform="rotate(4 230 150)"><rect x="150" y="30" width="160" height="210" rx="16" fill="#3a4aa0"/>
+        <g fill="#fff"><rect x="178" y="138" width="16" height="62" rx="5" opacity=".55"/><rect x="200" y="96" width="16" height="104" rx="5"/><rect x="222" y="122" width="16" height="78" rx="5" opacity=".75"/><rect x="244" y="80" width="16" height="120" rx="5"/><rect x="266" y="150" width="16" height="50" rx="5" opacity=".55"/></g>
+        <rect x="178" y="58" width="80" height="8" rx="4" fill="#fff" opacity=".5"/></g></g>
+      <g class="b3"><g transform="rotate(12 330 170)"><rect x="260" y="70" width="160" height="210" rx="16" fill="#a33b5c"/>
+        <circle cx="322" cy="168" r="34" fill="none" stroke="#fff" stroke-width="6"/><circle cx="358" cy="168" r="34" fill="none" stroke="#ffd6e2" stroke-width="6"/>
+        <rect x="288" y="236" width="70" height="8" rx="4" fill="#fff" opacity=".5"/></g></g>
+    </svg>
+  </div></div>
+
+  <div class="tests">
+    <button class="tc t1" id="goR"><div class="pic"><svg viewBox="0 0 60 60"><g fill="var(--teal)"><rect x="4" y="4" width="15" height="15" rx="4"/><rect x="22" y="4" width="15" height="15" rx="4" opacity=".35"/><rect x="40" y="4" width="15" height="15" rx="4" opacity=".35"/><rect x="4" y="22" width="15" height="15" rx="4" opacity=".35"/><rect x="22" y="22" width="15" height="15" rx="4"/><rect x="40" y="22" width="15" height="15" rx="4" opacity=".35"/><rect x="4" y="40" width="15" height="15" rx="4" opacity=".35"/><rect x="22" y="40" width="15" height="15" rx="4" opacity=".35"/></g><rect x="41" y="41" width="13" height="13" rx="4" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="3 2.5"/></svg></div>
+      <div class="bd"><h3>Reasoning</h3><p class="d">An IQ estimate from matrices, series, rotation and logic puzzles.</p>
+        <div class="chips"><span>44 items</span><span>40 min</span><span>IRT scored</span></div>
+        <div class="ft"><span class="last" id="lastR">Not taken yet</span><span class="cta">Start →</span></div></div></button>
+    <button class="tc t2" id="goP"><div class="pic"><svg viewBox="0 0 60 60"><g fill="var(--indigo)"><rect x="5" y="32" width="8" height="24" rx="3" opacity=".55"/><rect x="16" y="14" width="8" height="42" rx="3"/><rect x="27" y="24" width="8" height="32" rx="3" opacity=".75"/><rect x="38" y="6" width="8" height="50" rx="3"/><rect x="49" y="36" width="8" height="20" rx="3" opacity=".55"/></g></svg></div>
+      <div class="bd"><h3>Personality</h3><p class="d">Your Big Five profile, compared with more than 15,000 adults.</p>
+        <div class="chips"><span>50 items</span><span>7 min</span><span>IPIP-50</span></div>
+        <div class="ft"><span class="last" id="lastP">Not taken yet</span><span class="cta">Start →</span></div></div></button>
+    <button class="tc t3" id="goC"><div class="pic"><svg viewBox="0 0 60 60"><circle cx="23" cy="30" r="15" fill="none" stroke="var(--rose)" stroke-width="4"/><circle cx="37" cy="30" r="15" fill="none" stroke="var(--rose)" stroke-width="4" opacity=".55"/></svg></div>
+      <div class="bd"><h3>Couples</h3><p class="d">Satisfaction and attachment styles for you both, on one phone.</p>
+        <div class="chips"><span>16 items each</span><span>5 min each</span><span>CSI-4 · ECR-S</span></div>
+        <div class="ft"><span class="last" id="lastC">Not taken yet</span><span class="cta">Start →</span></div></div></button>
+  </div>
+
+  <div class="trust">
+    <div><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="var(--tint)"/><path d="M13 12h11l4 4v13H13z" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linejoin="round"/><path d="M17 20h8M17 24h6" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/></svg><p><b>Peer-reviewed instruments</b><span>IPIP, Couples Satisfaction Index, ECR-S and ICAR-style reasoning items.</span></p></div>
+    <div><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="var(--itint)"/><path d="M11 28c4-10 7-14 9-14s5 4 9 14" fill="none" stroke="var(--indigo)" stroke-width="2.2" stroke-linecap="round"/><path d="M11 29h18" stroke="var(--indigo)" stroke-width="2" stroke-linecap="round"/></svg><p><b>Compared with real norms</b><span>Percentiles, confidence intervals and published cut-offs, not made-up labels.</span></p></div>
+    <div><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="var(--rtint)"/><rect x="13" y="19" width="14" height="11" rx="2.5" fill="none" stroke="var(--rose)" stroke-width="2"/><path d="M16 19v-3a4 4 0 0 1 8 0v3" fill="none" stroke="var(--rose)" stroke-width="2"/></svg><p><b>Private by design</b><span>No account and no server. Answers never leave this device.</span></p></div>
+  </div>
+</section>
+
 
 <style>
 .start{max-width:560px;margin:0 auto;text-align:center}
@@ -65,8 +140,10 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--teal)}
 .parts li span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .parts li i{font-style:normal;color:var(--teal);font-weight:700;margin-right:10px}
 .btn.big{width:100%;min-height:56px;font-size:18px}
+.back{display:block;background:none;border:0;color:var(--teal);font:600 15px Inter;min-height:44px;cursor:pointer;padding:0;margin:-8px 0 12px;text-align:left}
 </style>
-<section class="band" id="intro"><div class="wrap start">
+<section class="band" id="intro" hidden><div class="wrap start">
+  <button class="back" id="toHub">← All tests</button>
   <div class="board"><svg id="demo" viewBox="0 0 300 300" aria-hidden="true"></svg></div>
   <h1>Reasoning assessment</h1>
   <p class="sub">44 items · 5 parts · 40 minutes</p>
@@ -179,6 +256,39 @@ details{border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin
     <p class="small" id="copyMsg" style="margin-top:10px"></p>
   </div>
 </div></section>
+
+<style>
+.bar span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.who{color:var(--rose);font-weight:600;font-size:14px;margin-bottom:6px}
+.stmt{font:400 clamp(24px,5.4vw,32px)/1.25 "Libre Caslon Text",serif;margin-bottom:26px;min-height:2.6em}
+.scale{display:grid;gap:8px}
+.scale button{display:flex;align-items:center;gap:12px;min-height:52px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:500 16px Inter;text-align:left;padding:8px 14px;cursor:pointer}
+.scale button i{width:22px;height:22px;border-radius:50%;border:2px solid var(--rule);flex:none}
+.scale button[aria-pressed=true]{border-color:var(--teal);background:var(--tint)}.scale button[aria-pressed=true] i{border:7px solid var(--teal)}
+.nav{display:flex;justify-content:space-between;margin-top:18px}.nav button{background:none;border:0;color:var(--teal);font:600 15px Inter;min-height:44px;cursor:pointer;padding:0}
+.panel{border:1px solid var(--rule);border-radius:14px;padding:clamp(20px,4vw,32px);background:var(--paper)}
+.panel label{display:block;font-weight:600;margin:14px 0 6px}
+.panel input{width:100%;min-height:48px;font:16px Inter;border:1.5px solid var(--rule);border-radius:10px;padding:0 14px;background:var(--bg);color:var(--ink)}
+.opts2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+</style>
+<section class="band" id="run" hidden><div class="col" id="runBody"></div></section>
+
+<style>
+.res h2{margin-top:6px}.xsec{margin-top:34px;padding-top:22px;border-top:1px solid var(--rule)}
+.trait{margin-bottom:22px}.trait .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.trait .hd b{font-size:17px}.trait .hd span{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:700;white-space:nowrap}
+.ttrack{position:relative;height:12px;background:var(--paper);border:1px solid var(--rule);border-radius:99px;margin:8px 0 6px}
+.ttrack i{position:absolute;left:0;top:0;bottom:0;background:var(--teal);border-radius:99px}
+.ttrack u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--mute);left:50%}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.trait p{font-size:15px;margin:6px 0 0}
+.amap{position:relative;width:100%;max-width:420px;aspect-ratio:1;margin:10px auto}.amap svg{position:absolute;inset:0;width:100%;height:100%}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{border:1px solid var(--rule);border-radius:12px;padding:14px}.kpi .n{font:400 40px/1 "Libre Caslon Text",serif}.kpi .l{font-size:13px;color:var(--mute);margin-top:6px}
+.note{border-left:3px solid var(--teal);padding:4px 0 4px 14px;margin:14px 0}
+ol.refs{padding-left:1.2em;font-size:14px;color:var(--mute)}ol.refs li{margin-bottom:6px}
+</style>
+<section class="band res" id="out" hidden><div class="col" id="outBody"></div></section>
 
 <style>
 #method{background:var(--paper);border-top:1px solid var(--rule)}
@@ -382,7 +492,7 @@ let st=null, tick=null;
 /* intro demo matrix */
 const demo=C.buildMatrix({seed:31,r:{count:['prog'],shape:['dist',1]}});$('#demo').innerHTML=C.matrixSVG(demo,false);
 
-function show(id){['intro','test','results'].forEach(s=>$('#'+s).hidden=s!==id);$('#method').hidden=id!=='results';window.scrollTo(0,0)}
+function show(id){['hub','intro','test','results','run','out'].forEach(s=>$('#'+s).hidden=s!==id);if(id==='hub'&&window.onHub)window.onHub();$('#method').hidden=id!=='results';window.scrollTo(0,0)}
 function start(){st={i:0,resp:Array(N).fill(null),times:Array(N).fill(0),t0:Date.now(),it0:0,sel:null,partShown:{}};
   show('test');clearInterval(tick);tick=setInterval(clock,1000);clock();render()}
 function clock(){if(!st)return;const left=LIMIT-(Date.now()-st.t0);if(left<=0){finish(true);return}
@@ -484,6 +594,8 @@ function curve(svg,o){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;co
   <line x1="${xi}" x2="${xi}" y1="${pt-6}" y2="${H-pb}" stroke="var(--teal)" stroke-width="2.5"/>
   <text x="${xi}" y="${pt-14}" text-anchor="${anchor}" font-size="14" font-weight="700" fill="var(--teal)">You · ${o.iq}</text>`;svg.style.color='var(--ink)'}
 
+window.QS=show;$('#home').onclick=()=>{if(!st||confirmLeave())show('hub')};$('#toHub').onclick=()=>show('hub');$('#goR').onclick=()=>show('intro');
+const confirmLeave=()=>{clearInterval(tick);st=null;return true};
 $('#go').onclick=start;
 const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('q-theme',t)}catch(e){}
   document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=t==='dark'?'#0d1416':'#ffffff');if(last)curve($('#curve svg'),last)};
@@ -493,6 +605,138 @@ if('serviceWorker' in navigator&&(location.protocol==="https:"||location.hostnam
 $('#copy').onclick=async()=>{if(!last)return;const pct=C.Phi((last.iq-100)/15)*100;
   const t=`Quotient result: estimated IQ ${last.iq} (95% interval ${last.lo}–${last.hi}), ${Math.round(pct)}th percentile, ${C.label(last.iq)}. Raw ${last.raw}/${N}. Subtests: `+ORDER.map(d=>`${C.DOMS[d][0]} ${Math.round(last.sub[d].iq)}`).join(', ')+'. Estimate from an unnormed online test, not a clinical assessment.';
   try{await navigator.clipboard.writeText(t);$('#copyMsg').textContent='Summary copied.'}catch(e){$('#copyMsg').textContent=t}};
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Phi=CORE.Phi, show=id=>window.QS(id);
+const ord=p=>{if(p<1)return 'below 1st';if(p>99)return 'above 99th';const n=Math.round(p),m=n%100,s=(m>10&&m<14)?'th':['th','st','nd','rd'][n%10]||'th';return n+s};
+/* ---------- Personality: IPIP 50-item Big-Five markers (Goldberg, 1992; public domain) ---------- */
+const IP=[['Am the life of the party.','E',1],['Feel little concern for others.','A',-1],['Am always prepared.','C',1],['Get stressed out easily.','S',-1],['Have a rich vocabulary.','O',1],
+['Don\'t talk a lot.','E',-1],['Am interested in people.','A',1],['Leave my belongings around.','C',-1],['Am relaxed most of the time.','S',1],['Have difficulty understanding abstract ideas.','O',-1],
+['Feel comfortable around people.','E',1],['Insult people.','A',-1],['Pay attention to details.','C',1],['Worry about things.','S',-1],['Have a vivid imagination.','O',1],
+['Keep in the background.','E',-1],['Sympathize with others\' feelings.','A',1],['Make a mess of things.','C',-1],['Seldom feel blue.','S',1],['Am not interested in abstract ideas.','O',-1],
+['Start conversations.','E',1],['Am not interested in other people\'s problems.','A',-1],['Get chores done right away.','C',1],['Am easily disturbed.','S',-1],['Have excellent ideas.','O',1],
+['Have little to say.','E',-1],['Have a soft heart.','A',1],['Often forget to put things back in their proper place.','C',-1],['Get upset easily.','S',-1],['Do not have a good imagination.','O',-1],
+['Talk to a lot of different people at parties.','E',1],['Am not really interested in others.','A',-1],['Like order.','C',1],['Change my mood a lot.','S',-1],['Am quick to understand things.','O',1],
+['Don\'t like to draw attention to myself.','E',-1],['Take time out for others.','A',1],['Shirk my duties.','C',-1],['Have frequent mood swings.','S',-1],['Use difficult words.','O',1],
+['Don\'t mind being the center of attention.','E',1],['Feel others\' emotions.','A',1],['Follow a schedule.','C',1],['Get irritated easily.','S',-1],['Spend time reflecting on things.','O',1],
+['Am quiet around strangers.','E',-1],['Make people feel at ease.','A',1],['Am exacting in my work.','C',1],['Often feel blue.','S',-1],['Am full of ideas.','O',1]];
+/* Norms: computed from the Open-Source Psychometrics IPIP Big Five dataset, adults 18–80 with complete answers (N = 15,657); sums 10–50 */
+const NORM={E:[30.40,9.14],A:[38.88,6.97],C:[34.08,7.24],S:[29.48,8.63],O:[39.21,6.19]};
+const TR={O:['Openness to experience','Conventional, practical','Curious, imaginative',
+  ['You prefer the familiar and concrete, and value practical solutions over abstract debate.','You balance curiosity with practicality: open to new ideas when they earn their place.','You are drawn to ideas, imagination and complexity, and you enjoy thinking about things for their own sake.']],
+ C:['Conscientiousness','Flexible, spontaneous','Organised, disciplined',
+  ['You keep plans loose and adapt as you go. Structure can feel confining.','You are reasonably organised and dependable without being rigid.','You plan, follow through and pay attention to detail. Conscientiousness is the Big Five trait most consistently linked to job performance.']],
+ E:['Extraversion','Reserved, quiet','Outgoing, energetic',
+  ['You recharge with solitude and prefer depth over breadth in social life.','You are comfortable both in company and alone, depending on the setting.','You draw energy from people, speak up readily and enjoy being where the action is.']],
+ A:['Agreeableness','Direct, competitive','Warm, cooperative',
+  ['You say what you think and are comfortable with conflict. You are sceptical before trusting.','You are cooperative and considerate, but you will hold your ground when it matters.','You are warm, empathic and keen to keep the peace. Others\' feelings weigh heavily for you.']],
+ S:['Emotional stability','Sensitive, reactive','Calm, resilient',
+  ['You feel stress and negative emotions strongly and often. The flip side is vigilance and sensitivity.','You have the usual ups and downs and recover from setbacks at a typical pace.','You stay calm under pressure and bounce back quickly. Low emotional reactivity (low neuroticism).']]};
+const L5=['Very inaccurate','Moderately inaccurate','Neither accurate nor inaccurate','Moderately accurate','Very accurate'];
+
+let P=null;
+function startP(){P={i:0,a:Array(50).fill(null)};show('run');rP()}
+function rP(){const it=IP[P.i];
+  $('#runBody').innerHTML=`<div class="bar"><span>Personality · describe yourself as you generally are now</span><span>${P.i+1} / 50</span></div><div class="prog"><i style="width:${P.i/50*100}%"></i></div>
+  <div class="who">I…</div><div class="stmt">${esc(it[0])}</div>
+  <div class="scale">${L5.map((l,j)=>`<button data-v="${j+1}" aria-pressed="${P.a[P.i]===j+1}"><i></i>${l}</button>`).join('')}</div>
+  <div class="nav"><button id="bk" ${P.i?'':'hidden'}>← Back</button><span></span></div>`;
+  $('#runBody').querySelectorAll('.scale button').forEach(b=>b.onclick=()=>{P.a[P.i]=+b.dataset.v;b.setAttribute('aria-pressed',true);setTimeout(()=>{if(P.i<49){P.i++;rP()}else outP()},160)});
+  if(P.i)$('#bk').onclick=()=>{P.i--;rP()}}
+function outP(){const sum={E:0,A:0,C:0,S:0,O:0};IP.forEach((it,k)=>{const v=P.a[k];sum[it[1]]+=it[2]>0?v:6-v});
+  const res=Object.keys(TR).map(k=>{const [m,sd]=NORM[k],z=(sum[k]-m)/sd,p=Phi(z)*100;return {k,s:sum[k],p,lvl:p<30?0:p>70?2:1}});
+  try{localStorage.setItem('q-big5',JSON.stringify({date:new Date().toLocaleDateString(),res}))}catch(e){}
+  const top=res.slice().sort((a,b)=>Math.abs(b.p-50)-Math.abs(a.p-50))[0];
+  $('#outBody').innerHTML=`<div class="small">Big Five personality profile</div><h2>Your most distinctive trait: ${TR[top.k][0].toLowerCase()} (${ord(top.p)} percentile)</h2>
+  <p class="small">Percentiles compare your scores with 15,657 adults who took the same 50 items online. The line marks the 50th percentile.</p>
+  ${res.map(r=>`<div class="trait"><div class="hd"><b>${TR[r.k][0]}</b><span>${ord(r.p)}</span></div>
+   <div class="ttrack"><i style="width:${Math.max(3,r.p)}%"></i><u></u></div><div class="ends"><span>${TR[r.k][1]}</span><span>${TR[r.k][2]}</span></div>
+   <p>${TR[r.k][3][r.lvl]}</p></div>`).join('')}
+  <div class="xsec"><h3>How to read this</h3><p>The Big Five is the most widely validated model of personality. Traits are continuous, so no score is good or bad, and each pole has strengths. Scores are fairly stable in adulthood but shift gradually with age and life events. A 50-item scale has a margin of roughly ±10 percentile points around the middle of the range.</p>
+  <h3>Sources</h3><ol class="refs"><li>Goldberg, L. R. (1992). The development of markers for the Big-Five factor structure. <i>Psychological Assessment, 4</i>, 26–42. Items: International Personality Item Pool (public domain), ipip.ori.org.</li><li>Norms: Open-Source Psychometrics Project IPIP Big Five dataset (c. 2012), adults 18–80 with complete answers, N = 15,657.</li></ol></div>
+  <div class="opts2"><button class="btn ghost w" id="againP">Retake</button><button class="btn w" id="hub2">All tests</button></div>`;
+  show('out');$('#againP').onclick=startP;$('#hub2').onclick=()=>show('hub')}
+
+/* ---------- Couples: CSI-4 (Funk & Rogge, 2007) + ECR-S (Wei et al., 2007) ---------- */
+const CSI=[['All things considered, how happy is your relationship?',['Extremely unhappy','Fairly unhappy','A little unhappy','Happy','Very happy','Extremely happy','Perfect']],
+ ['I have a warm and comfortable relationship with my partner.',['Not at all true','A little true','Somewhat true','Mostly true','Almost completely true','Completely true']],
+ ['How rewarding is your relationship with your partner?',['Not at all','A little','Somewhat','Mostly','Almost completely','Completely']],
+ ['In general, how satisfied are you with your relationship?',['Not at all','A little','Somewhat','Mostly','Almost completely','Completely']]];
+const ECR=[['It helps to turn to my partner in times of need.','V',1],['I need a lot of reassurance that I am loved by my partner.','X',0],['I want to get close to my partner, but I keep pulling back.','V',0],
+ ['I find that my partner doesn\'t want to get as close as I would like.','X',0],['I turn to my partner for many things, including comfort and reassurance.','V',1],['My desire to be very close sometimes scares people away.','X',0],
+ ['I try to avoid getting too close to my partner.','V',0],['I do not often worry about being abandoned.','X',1],['I usually discuss my problems and concerns with my partner.','V',1],
+ ['I get frustrated if my partner is not available when I need them.','X',0],['I am nervous when my partner gets too close to me.','V',0],['I worry that my partner won\'t care about me as much as I care about them.','X',0]];
+const L7=['Strongly disagree','Disagree','Slightly disagree','Neutral','Slightly agree','Agree','Strongly agree'];
+const Q=[...CSI.map((c,i)=>({t:c[0],o:c[1],kind:'csi'})),...ECR.map(e=>({t:e[0],o:L7,kind:'ecr',sc:e[1],rev:e[2]}))];
+const STY={secure:['Secure','Comfortable with closeness and with depending on each other; not preoccupied with rejection.'],
+ preoccupied:['Anxious (preoccupied)','Wants a lot of closeness and reassurance; sensitive to signs of distance.'],
+ dismissing:['Avoidant (dismissing)','Values independence; uneasy relying on a partner or opening up.'],
+ fearful:['Fearful-avoidant','Wants closeness but fears it; can swing between pursuing and withdrawing.']};
+let K=null;
+function startC(){K={names:['',''],p:0,i:0,a:[Array(16).fill(null),Array(16).fill(null)],solo:false};show('run');
+  $('#runBody').innerHTML=`<div class="panel"><h2>Couples assessment</h2><p>Each partner answers 16 questions privately on this phone: 4 on relationship satisfaction and 12 on attachment style. Don't look at each other's answers. You'll see a joint report at the end.</p>
+  <label for="n1">Partner 1 name</label><input id="n1" autocomplete="off" placeholder="e.g. Sam">
+  <label for="n2">Partner 2 name</label><input id="n2" autocomplete="off" placeholder="e.g. Alex">
+  <div class="opts2"><button class="btn ghost w" id="solo">Just me for now</button><button class="btn w" id="both">Start</button></div></div>`;
+  const go=solo=>{K.names=[$('#n1').value.trim()||'Partner 1',$('#n2').value.trim()||'Partner 2'];K.solo=solo;rC()};
+  $('#both').onclick=()=>go(false);$('#solo').onclick=()=>go(true)}
+function rC(){const q=Q[K.i],nm=K.names[K.p],sec=K.i<4?'Relationship satisfaction':'How you relate in close relationships';
+  $('#runBody').innerHTML=`<div class="bar"><span>${sec}</span><span>${K.i+1} / 16</span></div><div class="prog"><i style="width:${K.i/16*100}%"></i></div>
+  <div class="who">${esc(nm)}${K.solo?'':` · partner ${K.p+1} of 2`}</div><div class="stmt">${esc(q.t)}</div>
+  <div class="scale">${q.o.map((l,j)=>`<button data-v="${j}" aria-pressed="${K.a[K.p][K.i]===j}"><i></i>${l}</button>`).join('')}</div>
+  <div class="nav"><button id="bk" ${K.i?'':'hidden'}>← Back</button><span></span></div>`;
+  $('#runBody').querySelectorAll('.scale button').forEach(b=>b.onclick=()=>{K.a[K.p][K.i]=+b.dataset.v;b.setAttribute('aria-pressed',true);setTimeout(()=>{if(K.i<15){K.i++;rC()}else nextC()},160)});
+  if(K.i)$('#bk').onclick=()=>{K.i--;rC()}}
+function nextC(){if(K.p===0&&!K.solo){$('#runBody').innerHTML=`<div class="panel" style="text-align:center"><h2>Thanks, ${esc(K.names[0])}</h2><p>Now pass the phone to <b>${esc(K.names[1])}</b>. Your answers are hidden.</p><button class="btn w" id="p2">I'm ${esc(K.names[1])}, start</button></div>`;
+  $('#p2').onclick=()=>{K.p=1;K.i=0;rC()};scrollTo(0,0)}else outC()}
+function scoreC(a){const csi=a.slice(0,4).reduce((s,v)=>s+v,0);let V=0,X=0;
+  ECR.forEach((e,k)=>{let v=a[4+k]+1;if(e[2])v=8-v;if(e[1]==='V')V+=v;else X+=v});
+  const av=V/6,ax=X/6,sty=ax<4?(av<4?'secure':'dismissing'):(av<4?'preoccupied':'fearful');
+  return {csi,V,X,av,ax,sty,pX:Phi((X-21.73)/7.04)*100,pV:Phi((V-16.28)/6.97)*100}}
+function outC(){const S=[scoreC(K.a[0])];if(!K.solo)S.push(scoreC(K.a[1]));const N=K.names;
+  const sat=s=>s.csi>=13.5?'Above the distress cut-off':'Below the cut-off: notable dissatisfaction';
+  const W=400,X=v=>40+(v-1)/6*(W-60),Y=v=>W-40-(v-1)/6*(W-60);
+  const dots=S.map((s,i)=>`<circle cx="${X(s.av)}" cy="${Y(s.ax)}" r="10" fill="${i?'var(--rose)':'var(--teal)'}" stroke="var(--bg)" stroke-width="2"/><text x="${X(s.av)+(s.av>5.5?-14:14)}" y="${Y(s.ax)+5}" text-anchor="${s.av>5.5?'end':'start'}" font-size="14" font-weight="700" fill="${i?'var(--rose)':'var(--teal)'}">${esc(N[i])}</text>`).join('');
+  const map=`<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="Attachment map"><rect x="${X(1)}" y="${Y(7)}" width="${X(7)-X(1)}" height="${Y(1)-Y(7)}" fill="var(--paper)" stroke="var(--rule)"/>
+   <line x1="${X(4)}" x2="${X(4)}" y1="${Y(7)}" y2="${Y(1)}" stroke="var(--rule)" stroke-dasharray="4 4"/><line x1="${X(1)}" x2="${X(7)}" y1="${Y(4)}" y2="${Y(4)}" stroke="var(--rule)" stroke-dasharray="4 4"/>
+   <g font-size="13" fill="var(--mute)"><text x="${X(1)+8}" y="${Y(1)-10}">Secure</text><text x="${X(7)-8}" y="${Y(1)-10}" text-anchor="end">Avoidant</text><text x="${X(1)+8}" y="${Y(7)+20}">Anxious</text><text x="${X(7)-8}" y="${Y(7)+20}" text-anchor="end">Fearful</text></g>
+   <text x="${W/2+10}" y="${W-10}" text-anchor="middle" font-size="12" fill="var(--mute)">Avoidance →</text><text transform="translate(16 ${W/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--mute)">Anxiety →</text>${dots}</svg>`;
+  let ins=[];
+  if(!K.solo){const [a,b]=S;const gap=Math.abs(a.csi-b.csi);
+    if(a.sty==='secure'&&b.sty==='secure')ins.push('Both of you score in the secure range, the pattern most consistently linked with satisfying, stable relationships.');
+    const anx=S.map((s,i)=>s.ax>=4?i:-1).filter(i=>i>=0),avd=S.map((s,i)=>s.av>=4?i:-1).filter(i=>i>=0);
+    if(anx.length&&avd.length&&anx.some(i=>!avd.includes(i))&&avd.some(i=>!anx.includes(i)))ins.push(`One of you leans anxious and the other avoidant. Research links this pairing to a pursue–withdraw cycle: one partner seeks closeness, the other steps back, which raises the first partner's worry. Naming the cycle together is often the first step.`);
+    if(gap>=5)ins.push(`Your satisfaction scores differ by ${gap} points. A gap this size means you may be experiencing the relationship quite differently, which is worth talking about calmly.`);
+    if(a.csi<13.5||b.csi<13.5)ins.push('At least one score is below the CSI-4 cut-off for notable dissatisfaction. Couples counselling has good evidence when both partners are willing.');
+    if(!ins.length)ins.push('No single pattern stands out. Look at where you each sit on the map and talk about what makes you feel close or crowded.');
+  }else ins.push('Invite your partner to take the same 16 questions to see a joint map and pattern insights.');
+  try{localStorage.setItem('q-couples',JSON.stringify({date:new Date().toLocaleDateString(),names:N,S}))}catch(e){}
+  $('#outBody').innerHTML=`<div class="small">Couples report</div><h2>${K.solo?esc(N[0])+'’s relationship profile':esc(N[0])+' & '+esc(N[1])}</h2>
+  <h3 style="margin-top:20px">Relationship satisfaction (CSI-4, 0–21)</h3>
+  <div class="kpis">${S.map((s,i)=>`<div class="kpi"><div class="n" style="color:${i?'var(--rose)':'var(--teal)'}">${s.csi}</div><div class="l"><b>${esc(N[i])}</b> · ${sat(s)}</div></div>`).join('')}</div>
+  <p class="small" style="margin-top:8px">The published cut-off of 13.5 separates distressed from non-distressed relationships.</p>
+  <div class="xsec"><h3>Attachment map (ECR-S)</h3><div class="amap">${map}</div>
+  ${S.map((s,i)=>`<p><b style="color:${i?'var(--rose)':'var(--teal)'}">${esc(N[i])}: ${STY[s.sty][0]}.</b> ${STY[s.sty][1]} <span class="small">Anxiety ${s.X}/42 (${ord(s.pX)} percentile) · avoidance ${s.V}/42 (${ord(s.pV)} percentile).</span></p>`).join('')}
+  <p class="small">Styles come from the scale midpoint on each dimension. Attachment is better read as two continuous dimensions than as four boxes. Percentiles use the college-student norms from the original validation.</p></div>
+  <div class="xsec"><h3>What this suggests</h3>${ins.map(t=>`<p class="note">${t}</p>`).join('')}
+  <p class="small">This is a conversation starter, not a diagnosis. If there is fear, control or violence in the relationship, contact a local support service.</p>
+  <h3>Sources</h3><ol class="refs"><li>Funk, J. L., &amp; Rogge, R. D. (2007). Testing the ruler with item response theory: Increasing precision of measurement for relationship satisfaction with the Couples Satisfaction Index. <i>Journal of Family Psychology, 21</i>(4), 572–583.</li>
+  <li>Wei, M., Russell, D. W., Mallinckrodt, B., &amp; Vogel, D. L. (2007). The Experiences in Close Relationship Scale (ECR)-Short Form. <i>Journal of Personality Assessment, 88</i>(2), 187–204.</li>
+  <li>Brennan, K. A., Clark, C. L., &amp; Shaver, P. R. (1998). Self-report measurement of adult attachment. In Simpson &amp; Rholes (Eds.), <i>Attachment Theory and Close Relationships</i>. Guilford.</li></ol></div>
+  <div class="opts2"><button class="btn ghost w" id="againC">Start over</button><button class="btn w" id="hub3">All tests</button></div>`;
+  show('out');$('#againC').onclick=startC;$('#hub3').onclick=()=>show('hub')}
+
+$('#goP').onclick=startP;$('#goC').onclick=startC;$('#goTop').onclick=()=>show('intro');
+const TN={O:'openness',C:'conscientiousness',E:'extraversion',A:'agreeableness',S:'emotional stability'};
+window.onHub=()=>{const g=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+  const r=g('ri-hist'),p=g('q-big5'),c=g('q-couples');
+  if(r&&r.length){const x=r[r.length-1];$('#lastR').innerHTML=`Last: <b>IQ ${esc(x.iq)}</b>`}
+  if(p&&p.res){const t=p.res.slice().sort((a,b)=>Math.abs(b.p-50)-Math.abs(a.p-50))[0];$('#lastP').innerHTML=`Last: <b>${esc(TN[t.k]||'')}</b> stood out`}
+  if(c&&c.S){$('#lastC').innerHTML=`Last: <b>${esc(c.S.length>1?c.names.join(' & '):c.names[0])}</b>`}};
+window.onHub();
 }
 </script>
 </body>
