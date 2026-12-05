@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quotient · Reasoning IQ Estimate</title>
+<meta name="description" content="A 44-item fluid-reasoning IQ estimate scored with item response theory, with comparisons to population norms, occupations and historical estimates.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1416" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quotient">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>try{const t=localStorage.getItem('q-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, exact — a psychometric test booklet and its scored report
+   IDEA: the printed test booklet + score report a psychologist hands back
+   PICTURE: a live 3x3 reasoning matrix; on results, the normal curve with your score
+   COLOUR and TYPE: white paper, ink, one deep teal; Libre Caslon titles + Inter
+   LAYOUT: one calm column for the test, wide report bands for results */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7ecec);--mute:light-dark(#5b6168,#9aa6a8);--rule:light-dark(#dfe2e5,#25313a);--teal:light-dark(#0b5d63,#5cc2c4);--tint:light-dark(#e8f2f2,#123033);--paper:light-dark(#f6f7f8,#121c1f);--bad:light-dark(#9b2c2c,#f19b9b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--teal)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.btn{font:600 16px Inter,sans-serif;min-height:48px;padding:0 22px;border-radius:8px;border:1.5px solid var(--teal);background:var(--teal);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal)}.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.small{font-size:13px;color:var(--mute)}.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px;border-bottom:1px solid var(--rule)}
+.mark{font-family:"Libre Caslon Text",serif;font-size:20px}.mark b{color:var(--teal);font-weight:700}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px}.top nav a{text-decoration:none;color:var(--mute)}
+.theme{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.theme svg{width:20px;height:20px}.theme .sun{display:none}:root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:block}:root:not([data-theme=light]) .theme .moon{display:none}}
+@media(max-width:420px){.top nav{gap:12px}.top nav a[href="#refs"]{display:none}}
+</style>
+<header class="band top">
+  <div class="mark"><b>Q</b>uotient</div>
+  <nav><a href="#method">Method</a><a href="#refs">References</a><button class="theme" id="theme" aria-label="Switch between light and dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></nav>
+</header>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--rule);margin:22px 0}
+.facts div{padding:12px 8px 12px 0}.facts b{display:block;font:400 26px "Libre Caslon Text",serif}.facts span{font-size:13px;color:var(--mute)}
+.board{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.board svg{width:100%;height:auto;display:block;color:var(--ink)}
+.board .cap{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
+.board button{background:none;border:0;color:var(--teal);font:600 14px Inter;min-height:44px;cursor:pointer}
+.rules{font-size:14px;color:var(--mute);margin-top:14px}
+@media(max-width:760px){.intro{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="intro"><div class="wrap intro">
+  <div>
+    <h1>A fluid-reasoning IQ estimate, scored the way psychometricians score</h1>
+    <p>44 original puzzles in five formats used by research tests such as ICAR and Raven’s Matrices: number series, letter series, matrix reasoning, mental rotation and verbal logic. Your answers are scored with an item-response-theory model, then placed on the standard IQ scale (mean 100, SD 15) with a confidence interval.</p>
+    <div class="facts"><div><b>44</b><span>items</span></div><div><b>5</b><span>subtests</span></div><div><b>40 min</b><span>time limit</span></div><div><b>±</b><span>95% interval reported</span></div></div>
+    <button class="btn" id="go">Start the assessment</button>
+    <p class="rules">Work alone in one sitting, somewhere quiet. No calculator, paper notes are fine. You can skip an item, but you cannot go back. Results stay in this browser.</p>
+  </div>
+  <div class="board">
+    <svg id="demo" viewBox="0 0 300 300" role="img" aria-label="Example 3 by 3 matrix puzzle"></svg>
+    <div class="cap"><span>Example: which figure completes the grid?</span><button id="reveal">Show answer</button></div>
+  </div>
+</div></section>
+
+<style>
+#test .wrap{max-width:760px}
+.bar{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-bottom:8px}
+.bar b{color:var(--ink);font-weight:600}.time{font-variant-numeric:tabular-nums;white-space:nowrap}.time.low{color:var(--bad)}
+.prog{height:4px;background:var(--rule);border-radius:2px;margin-bottom:28px}.prog i{display:block;height:100%;background:var(--teal);border-radius:2px;transition:width .3s}
+.stem{font:400 clamp(26px,5vw,38px)/1.25 "Libre Caslon Text",serif;margin:6px 0 20px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.stem.txt{font:500 19px/1.5 Inter,sans-serif;letter-spacing:0}
+.q{color:var(--mute);margin-bottom:14px}
+.figbox{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:14px;margin-bottom:18px;color:var(--ink)}
+.figbox svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.figbox .lab{font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts.t{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt{position:relative;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:10px;min-height:56px;padding:10px 12px;font:500 17px Inter,sans-serif;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center}
+.opt svg{width:100%;height:auto;display:block}.opt.pic{padding:8px;flex-direction:column;align-items:stretch}
+.opt .k{font-size:12px;color:var(--mute);font-weight:600}
+.opt[aria-pressed=true]{border-color:var(--teal);background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.acts{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.part{border:1px solid var(--rule);border-radius:12px;padding:clamp(20px,4vw,36px);background:var(--paper)}
+.part .n{color:var(--teal);font-weight:600;font-size:14px}
+@media(max-width:520px){.opts.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.t{grid-template-columns:1fr}.opts{gap:8px}}
+</style>
+<section class="band" id="test" hidden><div class="wrap">
+  <div class="bar"><span><b id="tDom"></b> · <span id="tNum"></span></span><span class="time" id="tTime"></span></div>
+  <div class="prog"><i id="tProg" style="width:0"></i></div>
+  <div id="tBody"></div>
+</div></section>
+
+<style>
+#results{border-top:1px solid var(--rule)}
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.score{font:400 clamp(72px,13vw,128px)/1 "Libre Caslon Text",serif;color:var(--teal)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:14px;font-size:15px}.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600}
+.sec{margin-top:clamp(36px,5vw,60px);padding-top:24px;border-top:1px solid var(--rule)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:15px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{position:relative;height:22px;background:var(--paper);border-radius:4px}
+.track i{position:absolute;top:4px;bottom:4px;background:var(--teal);border-radius:3px;opacity:.85}
+.track i.soft{opacity:.3}.track u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);text-decoration:none}
+.track s{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--teal);text-decoration:none}
+.track s.o{background:var(--bg);border:2px solid var(--mute)}
+.row.you{font-weight:700}.row.you .track{background:var(--tint)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:8px 0 14px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--teal)}
+.legend .o::before{background:var(--bg);border:2px solid var(--mute)}.legend .l::before{border-radius:0;width:2px;height:14px;background:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:left}th{font-weight:600;color:var(--mute);font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.flag{color:var(--bad);font-weight:600}
+details{border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) 3.6em;row-gap:4px}.row .track{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+<section class="band" id="results" hidden><div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="small">Estimated full-scale reasoning IQ</div>
+      <div class="score" id="rIQ"></div>
+      <dl class="kv" id="rKV"></dl>
+    </div>
+    <div><div class="fig" id="curve" style="min-height:300px"><svg></svg></div><p class="small" id="rCurveNote"></p></div>
+  </div>
+
+  <div class="sec two">
+    <div>
+      <h2>Subtest profile</h2>
+      <p class="small">Each index is a separate IRT estimate from that subtest alone, so intervals are wider. Differences under about 20 points are usually noise.</p>
+      <div class="rows" id="rSub"></div>
+    </div>
+    <div>
+      <h2>Response quality</h2>
+      <table id="rVal"></table>
+      <p class="small" style="margin-top:10px">Unproctored online tests are vulnerable to rushing and guessing. Very fast answers or many skips lower the trust you should place in the number above.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Where your score sits among known reference points</h2>
+    <div class="legend"><span>Range or value</span><span class="l">You</span></div>
+    <div class="rows" id="rRef"></div>
+  </div>
+
+  <div class="sec">
+    <h2>Historical estimates: Cox’s 300 geniuses (1926)</h2>
+    <p>No historical figure ever took an IQ test. Catharine Cox estimated IQs for 301 eminent people born 1450–1850 from biographies, by comparing what they did at each age with what typical children do. The filled dot is her corrected estimate for ages 17–26; the open dot subtracts about 22 points for the Flynn effect, as tabulated by later analysts. Treat both as historical curiosities with uncertainty of 20 points or more, not measurements.</p>
+    <div class="legend"><span>Cox corrected estimate</span><span class="o">Flynn-adjusted</span><span class="l">You</span></div>
+    <div class="rows" id="rCox"></div>
+  </div>
+
+  <div class="sec">
+    <h2>Review and history</h2>
+    <details><summary>Item-by-item review</summary><div class="scroll"><table id="rItems"></table></div></details>
+    <details id="histBox"><summary>Previous attempts in this browser</summary><div id="rHist"></div></details>
+    <div class="btns"><button class="btn" id="copy">Copy summary</button><button class="btn ghost" id="again">Take it again</button></div>
+    <p class="small" id="copyMsg" style="margin-top:10px"></p>
+  </div>
+</div></section>
+
+<style>
+#method{background:var(--paper);border-top:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(24px,5vw,64px)}
+.cols h3{margin-top:12px}
+ol.refs{padding-left:1.2em;font-size:15px}ol.refs li{margin-bottom:8px;max-width:80ch}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="band" id="method"><div class="wrap">
+  <h2>Method, and what this number can and cannot tell you</h2>
+  <div class="cols">
+    <div>
+      <h3>What is measured</h3>
+      <p>The items target fluid reasoning (inducing rules from new material), visual-spatial reasoning and verbal-logical reasoning. These are the most g-loaded parts of intelligence batteries. The formats follow the public-domain International Cognitive Ability Resource (ICAR): letter and number series, matrix reasoning, rotation and verbal reasoning. The items themselves are original, and the matrices are generated from explicit rules (shape, number, shading, size, rotation) laid out as Latin squares and progressions.</p>
+      <h3>How it is scored</h3>
+      <p>Each item has a difficulty <i>b</i> and a discrimination <i>a</i> under a three-parameter logistic model. The guessing floor is 1 divided by the number of options: P(correct | θ) = c + (1 − c) / (1 + e<sup>−a(θ−b)</sup>). Your ability θ is the expected-a-posteriori estimate over a standard-normal population prior. It is converted to IQ = 100 + 15θ, and the posterior SD gives the standard error and the 95% interval. Percentiles come from the normal distribution. The descriptive labels follow current Wechsler classification.</p>
+      <h3>Comparisons</h3>
+      <p>Population figures use the deviation-IQ definition: about 68% of people score 85–115 and about 2% score above 130. Occupational figures come from the Wisconsin Longitudinal Study (Hauser, 2002). The historical figures come from Cox (1926), with Flynn-effect adjustment. Average scores have risen by roughly 2–3 points per decade over the twentieth century, so old norms run high.</p>
+    </div>
+    <div>
+      <h3>Limitations, stated plainly</h3>
+      <p>The item parameters were set by design (rule count, option count and known difficulty of the item type), not estimated from a large norming sample. So the scale is a careful approximation, not a normed test. Clinical tests like the WAIS are individually administered, normed on thousands of people, and reach reliabilities near .97. This one is self-administered and unproctored. The ICAR developers themselves advise against using online tests to determine an individual’s IQ.</p>
+      <p>The ceiling is limited. With 44 items, scores above about 140 carry wide intervals, and a perfect paper does not mean “genius”. Retaking the same items inflates the score through practice. Verbal items assume fluent English.</p>
+      <p>Use the result as an informed estimate for curiosity or self-reflection. It is not a diagnosis, and it should not be used for clinical, educational or hiring decisions. If those are at stake, see a licensed psychologist.</p>
+    </div>
+  </div>
+  <h3 id="refs" style="margin-top:28px">References</h3>
+  <ol class="refs">
+    <li>Condon, D. M., &amp; Revelle, W. (2014). The International Cognitive Ability Resource: Development and initial validation of a public-domain measure. <i>Intelligence, 43</i>, 52–64.</li>
+    <li>An examination of the convergent validity of the ICAR16 and WAIS-IV (2020). <i>Journal of Psychoeducational Assessment.</i> <a href="https://journals.sagepub.com/doi/pdf/10.1177/0734282920943455">sagepub.com</a></li>
+    <li>Cox, C. M. (1926). <i>Genetic Studies of Genius, Vol. II: The Early Mental Traits of Three Hundred Geniuses.</i> Stanford University Press. Tabulation with Flynn adjustment: <a href="https://www.iqcomparisonsite.com/cox300.aspx">iqcomparisonsite.com</a></li>
+    <li>Hauser, R. M. (2002). Meritocracy, cognitive ability, and the sources of occupational success. CDE Working Paper 98-07, University of Wisconsin–Madison. <a href="https://users.ssc.wisc.edu/~hauser/merit_01_081502_complete.pdf">PDF</a></li>
+    <li>Pietschnig, J., &amp; Voracek, M. (2015). One century of global IQ gains: A formal meta-analysis of the Flynn effect (1909–2013). <i>Perspectives on Psychological Science, 10</i>(3), 282–306.</li>
+    <li>Trahan, L. H., et al. (2014). The Flynn effect: A meta-analysis. <i>Psychological Bulletin, 140</i>(5). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4152423">PMC</a></li>
+    <li>Terman, L. M. (1925). <i>Genetic Studies of Genius, Vol. I: Mental and Physical Traits of a Thousand Gifted Children.</i> Stanford University Press.</li>
+    <li>Wechsler, D. (2008). <i>WAIS-IV Technical and Interpretive Manual.</i> Pearson. Classification overview: <a href="https://en.wikipedia.org/wiki/IQ_classification">IQ classification</a></li>
+    <li>Raven, J. C. (1938). <i>Progressive Matrices.</i> London: H. K. Lewis. Thurstone, L. L. (1938). <i>Primary Mental Abilities.</i> University of Chicago Press.</li>
+    <li>Embretson, S. E., &amp; Reise, S. P. (2000). <i>Item Response Theory for Psychologists.</i> Lawrence Erlbaum.</li>
+  </ol>
+</div></section>
+
+<style>
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);border-top:1px solid var(--rule);padding-block:24px}
+.foot a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--teal)}.heart{color:#c0392b}
+</style>
+<footer class="band foot"><span>Quotient · an informed estimate, not a clinical assessment</span><span>Made with <span class="heart" aria-label="love">♥</span> by <a href="https://rkthsharma.netlify.app" target="_blank" rel="noopener">rkthsharma.netlify.app</a></span></footer>
+
+<script id="core">
+/* ---------- core: items, generators, scoring (pure, testable) ---------- */
+var CORE = (function(){
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,R)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* matrix generator */
+const SYM=[0,90,120,90,72,60], SIDES=[0,4,3,4,5,6], START=[0,-45,-90,0,-90,0];
+const ATTR=['shape','count','fill','size','rot'];
+function buildMatrix(spec){
+  const R=rng(spec.seed), rules=spec.r, rotVar=rules.rot&&rules.rot[0]!=='const';
+  const SP=rotVar?[1,2,4]:[0,1,2,3,4,5];
+  const fn={};
+  for(const a of ATTR){
+    const [kind,shift]=rules[a]||['const'];
+    if(kind==='const'){
+      const v=a==='shape'?SP[Math.floor(R()*SP.length)]:a==='fill'?Math.floor(R()*3):a==='size'?(rules.count?1:2):0;
+      fn[a]=()=>v;
+    }else if(kind==='prog'){
+      const rev=R()<.35; fn[a]=(r,c)=>rev?2-c:c;
+    }else{
+      const vals=a==='shape'?shuf(SP,R).slice(0,3):shuf([0,1,2],R);
+      fn[a]=(r,c)=>vals[(c+r*shift)%3];
+    }
+  }
+  const cells=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++){const o={};ATTR.forEach(a=>o[a]=fn[a](r,c));cells.push(o)}
+  const key=o=>[o.shape,o.count,o.fill,o.size,SYM[o.shape]?(o.rot*30)%SYM[o.shape]:0].join('-');
+  const ans=cells[8], seen=new Set([key(ans)]), out=[];
+  const add=o=>{const k=key(o);if(!seen.has(k)&&out.length<5){seen.add(k);out.push(o)}};
+  const alt=a=>a==='shape'?(rules.shape&&rules.shape[0]!=='const'?[...new Set(cells.map(c=>c.shape))]:SP):[0,1,2];
+  const varying=ATTR.filter(a=>rules[a]&&rules[a][0]!=='const'), fixed=ATTR.filter(a=>!varying.includes(a)&&!(a==='rot'&&!rotVar)&&a!=='rot');
+  const single=attrs=>{const l=[];attrs.forEach(a=>alt(a).forEach(v=>{if(v!==ans[a])l.push({...ans,[a]:v})}));return shuf(l,R)};
+  const dbl=[];varying.forEach((a,i)=>varying.slice(i+1).forEach(b=>alt(a).forEach(v=>alt(b).forEach(w=>{if(v!==ans[a]&&w!==ans[b])dbl.push({...ans,[a]:v,[b]:w})}))));
+  [cells[7],cells[5]].forEach(add);
+  single(varying).forEach(add); shuf(dbl,R).forEach(add); single(fixed).forEach(add);
+  const opts=shuf([ans,...out],R);
+  return {cells,opts,ans:opts.indexOf(ans),key};
+}
+function cellSVG(o,ox,oy,pid){
+  const n=o.count+1, P=[[[50,50]],[[29,50],[71,50]],[[50,30],[29,69],[71,69]]][o.count];
+  const rad=[[15,21,27],[10,13.5,17],[9,11.5,14]][o.count][o.size];
+  const fill=o.fill===0?'none':o.fill===1?`url(#${pid})`:'currentColor';
+  return P.map(([x,y])=>{x+=ox;y+=oy;
+    if(o.shape===0)return `<circle cx="${x}" cy="${y}" r="${rad}" fill="${fill}" stroke="currentColor" stroke-width="2.2"/>`;
+    const k=SIDES[o.shape],rr=o.shape===1?rad*1.12:o.shape===2?rad*1.18:rad;let pts=[];
+    for(let i=0;i<k;i++){const t=(START[o.shape]+o.rot*30+i*360/k)*Math.PI/180;pts.push((x+rr*Math.cos(t)).toFixed(1)+','+(y+rr*Math.sin(t)).toFixed(1))}
+    return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>`}).join('');
+}
+let PID=0;
+const hatch=id=>`<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="currentColor" stroke-width="1.8"/></pattern></defs>`;
+function matrixSVG(m,showAns){
+  const id='h'+(++PID);let s=hatch(id);
+  m.cells.forEach((o,i)=>{const r=Math.floor(i/3),c=i%3;if(i===8&&!showAns)return;s+=cellSVG(o,c*100,r*100,id)});
+  if(!showAns)s+=`<text x="250" y="262" text-anchor="middle" font-family="Libre Caslon Text,serif" font-size="54" fill="currentColor" opacity=".45">?</text>`;
+  let g='';for(let i=1;i<3;i++)g+=`<line x1="${i*100}" y1="0" x2="${i*100}" y2="300"/><line x1="0" y1="${i*100}" x2="300" y2="${i*100}"/>`;
+  return s+`<g stroke="currentColor" stroke-opacity=".25" stroke-width="1.5">${g}<rect x="1" y="1" width="298" height="298" fill="none"/></g>`;
+}
+function optSVG(o){const id='h'+(++PID);return `<svg viewBox="0 0 100 100" aria-hidden="true">${hatch(id)}${cellSVG(o,0,0,id)}</svg>`}
+
+/* rotation generator */
+const rot90=p=>p.map(([x,y])=>[-y,x]), mir=p=>p.map(([x,y])=>[-x,y]);
+const norm=p=>{const mx=Math.min(...p.map(q=>q[0])),my=Math.min(...p.map(q=>q[1]));return p.map(([x,y])=>[x-mx,y-my]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])};
+const pk=p=>JSON.stringify(norm(p)); const rotN=(p,n)=>{for(let i=0;i<n;i++)p=rot90(p);return p};
+function buildSpatial(spec){
+  const R=rng(spec.seed), base=spec.cells, t=spec.t, k=spec.k;
+  const target=rotN(base,t), correct=rotN(base,(t+k)%4);
+  const ms=shuf([0,1,2,3],R).slice(0,3).map(n=>rotN(mir(base),n));
+  const opts=shuf([correct,...ms],R);
+  return {target,opts,ans:opts.indexOf(correct)};
+}
+function polySVG(p,cls){p=norm(p);const W=Math.max(...p.map(q=>q[0]))+1,H=Math.max(...p.map(q=>q[1]))+1,S=Math.max(W,H,4);
+  const ox=(S-W)/2,oy=(S-H)/2;
+  return `<svg viewBox="-0.3 -0.3 ${S+.6} ${S+.6}" aria-hidden="true" class="${cls||''}">`+p.map(([x,y])=>`<rect x="${x+ox+.04}" y="${y+oy+.04}" width=".92" height=".92" rx=".08" fill="var(--teal)" fill-opacity=".8" stroke="currentColor" stroke-width=".06"/>`).join('')+`</svg>`}
+
+/* item bank */
+const T=(dom,a,b,stem,q,opts,ans)=>({dom,a,b,kind:'text',stem,q,opts,ansV:ans});
+const NS=[
+ T('NS',1.5,-2.0,'3 · 6 · 12 · 24 · ?','Which number comes next?',['36','48','30','42','72','46'],'48'),
+ T('NS',1.5,-1.4,'1 · 1 · 2 · 3 · 5 · 8 · ?','Which number comes next?',['11','12','13','14','16','21'],'13'),
+ T('NS',1.5,-0.8,'2 · 5 · 10 · 17 · 26 · ?','Which number comes next?',['35','36','37','39','41','50'],'37'),
+ T('NS',1.5,-0.4,'4 · 9 · 7 · 12 · 10 · 15 · ?','Which number comes next?',['11','13','17','20','8','14'],'13'),
+ T('NS',1.5,0.3,'120 · 60 · 20 · 5 · ?','Which number comes next?',['1','2','3','4','0','5'],'1'),
+ T('NS',1.5,0.4,'2 · 3 · 5 · 9 · 17 · ?','Which number comes next?',['25','31','33','34','35','29'],'33'),
+ T('NS',1.5,0.9,'7 · 10 · 16 · 28 · 52 · ?','Which number comes next?',['76','88','96','100','104','92'],'100'),
+ T('NS',1.5,1.3,'2 · 6 · 3 · 9 · 6 · 18 · 15 · ?','Which number comes next?',['30','36','45','54','12','21'],'45'),
+ T('NS',1.5,1.6,'1 · 4 · 27 · 256 · ?','Which number comes next?',['625','1024','3125','1296','4096','2500'],'3125')];
+const LS=[
+ T('LS',1.4,-1.8,'A · C · E · G · ?','Which letter comes next?',['H','I','J','K','F','L'],'I'),
+ T('LS',1.4,-1.0,'B · E · H · K · ?','Which letter comes next?',['L','M','N','O','P','Q'],'N'),
+ T('LS',1.4,-0.2,'A · Z · C · X · E · V · ?','Which letter comes next?',['F','G','H','T','U','W'],'G'),
+ T('LS',1.4,0.3,'A · B · D · G · K · ?','Which letter comes next?',['O','P','Q','N','M','R'],'P'),
+ T('LS',1.4,0.5,'C · F · E · H · G · J · ?','Which letter comes next?',['I','K','L','H','M','F'],'I'),
+ T('LS',1.4,0.7,'Z · X · U · Q · ?','Which letter comes next?',['M','L','K','N','O','J'],'L'),
+ T('LS',1.4,1.8,'B · D · H · P · ?','Which letter comes next? (The alphabet wraps from Z back to A.)',['F','Q','R','Z','E','G'],'F')];
+const MXS=[
+ [-2.2,{count:['prog']}],[-1.5,{shape:['dist',1]}],[-1.0,{size:['prog'],shape:['dist',1]}],
+ [-0.2,{fill:['dist',1],count:['prog']}],[0.3,{shape:['dist',1],fill:['dist',2]}],[0.6,{rot:['prog'],count:['dist',1]}],
+ [1.0,{shape:['dist',1],fill:['dist',2],count:['prog']}],[1.4,{shape:['dist',1],count:['dist',2],fill:['dist',1]}],
+ [1.9,{shape:['dist',2],fill:['dist',1],size:['prog'],count:['dist',1]}],[2.4,{shape:['dist',1],count:['dist',2],fill:['dist',2],size:['dist',1],rot:['prog']}]];
+const MX=MXS.map(([b,r],i)=>({dom:'MX',a:1.7,b,kind:'mx',spec:{seed:4101+i*37,r}}));
+const SPS=[
+ [-1.2,[[0,0],[0,1],[0,2],[0,3],[1,3]],0,2],[-0.6,[[1,0],[2,0],[0,1],[1,1],[1,2]],1,1],
+ [0.0,[[0,0],[0,1],[1,1],[1,2],[1,3]],0,3],[0.5,[[0,0],[1,0],[2,0],[2,1],[3,1],[3,2]],3,1],
+ [1.0,[[0,0],[1,0],[1,1],[1,2],[2,2],[3,2],[3,1]],2,3],[1.5,[[0,1],[1,1],[1,0],[2,0],[2,1],[2,2],[3,2],[0,2]],1,2]];
+const SP=SPS.map(([b,cells,t,k],i)=>({dom:'SP',a:1.3,b,kind:'sp',spec:{seed:777+i*11,cells,t,k}}));
+const VB=[
+ T('VB',1.2,-2.2,'Book is to reading as fork is to …',null,['eating','kitchen','spoon','knife','metal'],'eating'),
+ T('VB',1.2,-1.2,'All bloops are razzies. All razzies are lazzies.','Is it true that all bloops are definitely lazzies?',['True','False','Cannot be determined'],'True'),
+ T('VB',1.2,-0.6,'Tom is taller than Ana. Ana is taller than Lee. Lee is taller than Sam.','Who is the second shortest?',['Tom','Ana','Lee','Sam'],'Lee'),
+ T('VB',1.2,0.0,'If the day after tomorrow is Sunday …','… what day was the day before yesterday?',['Monday','Tuesday','Wednesday','Thursday','Friday'],'Wednesday'),
+ T('VB',1.2,0.1,'Some doctors are runners. All runners are early risers.','Which statement must be true?',['All doctors are early risers','Some doctors are early risers','Some early risers are not doctors','No early riser is a doctor'],'Some doctors are early risers'),
+ T('VB',1.2,0.3,'Copper · Iron · Bronze · Zinc · Silver','Which one does not belong?',['Copper','Iron','Bronze','Zinc','Silver'],'Bronze'),
+ T('VB',1.2,0.5,'A patch of algae doubles in size every day. It covers the whole pond on day 40.','On which day did it cover half the pond?',['10','20','30','38','39'],'39'),
+ T('VB',1.2,0.6,'A notebook and a pen cost 1.20 in total. The notebook costs 1.00 more than the pen.','How much does the pen cost?',['0.05','0.10','0.12','0.15','0.20'],'0.10'),
+ T('VB',1.2,0.8,'Rearrange the letters CIFAIPC.','The result is the name of a …',['river','ocean','mountain','country','city'],'ocean'),
+ T('VB',1.2,0.9,'Cartographer is to map as lexicographer is to …',null,['dictionary','language','alphabet','library','grammar'],'dictionary'),
+ T('VB',1.2,1.0,'If it rains, the match is cancelled. The match was cancelled.','What follows?',['It rained','It did not rain','Cannot be determined'],'Cannot be determined'),
+ T('VB',1.2,1.2,'6 printers print 6 pages in 6 minutes.','How many minutes do 30 printers need for 30 pages?',['1','5','6','30','36'],'6')];
+const DOMS={NS:['Number series','Find the rule that produces each number from the ones before it, then choose the next number.'],
+ LS:['Letter series','Same idea with letters. Think of letters as positions in the alphabet (A = 1 … Z = 26).'],
+ MX:['Matrix reasoning','Each row and column of the 3 × 3 grid follows rules about shape, number, shading, size or rotation. Choose the figure that belongs in the empty cell.'],
+ SP:['Mental rotation','Which option is the target shape turned in the plane? The other options are mirror images, which no amount of turning can produce.'],
+ VB:['Verbal and logical reasoning','Short analogies, logic problems and puzzles. Read carefully: some contain traps.']};
+function bank(){
+  const R=rng(9001);const all=[...NS,...LS,...MX,...SP,...VB].map((it,i)=>({...it,id:i+1}));
+  all.forEach(it=>{
+    if(it.kind==='text'){it.opts=shuf(it.opts,R);it.ans=it.opts.indexOf(it.ansV)}
+    else if(it.kind==='mx'){it.m=buildMatrix(it.spec);it.ans=it.m.ans;it.nopt=6}
+    else{it.s=buildSpatial(it.spec);it.ans=it.s.ans;it.nopt=4}
+    if(!it.nopt)it.nopt=it.opts.length;
+  });return all;
+}
+
+/* scoring */
+const GRID=[];for(let t=-4;t<=4.0001;t+=0.02)GRID.push(t);
+const pc=(it,t)=>{const c=1/it.nopt;return c+(1-c)/(1+Math.exp(-it.a*(t-it.b)))};
+function eap(list){let post=GRID.map(t=>Math.exp(-t*t/2));
+  for(const [it,x] of list)post=post.map((w,i)=>{const P=pc(it,GRID[i]);return w*(x?P:1-P)});
+  const s=post.reduce((a,b)=>a+b,0),m=post.reduce((a,w,i)=>a+w*GRID[i],0)/s,sd=Math.sqrt(post.reduce((a,w,i)=>a+w*(GRID[i]-m)**2,0)/s);
+  return {theta:m,se:sd,iq:100+15*m,sei:15*sd};}
+function Phi(z){const t=1/(1+.3275911*Math.abs(z)/Math.SQRT2),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z/2);return .5*(1+Math.sign(z)*y)}
+const label=q=>q>=130?'Extremely high':q>=120?'Very high':q>=110?'High average':q>=90?'Average':q>=80?'Low average':q>=70?'Very low':'Extremely low';
+return {bank,buildMatrix,matrixSVG,optSVG,polySVG,eap,Phi,label,DOMS,pk,norm,rotN,mir};
+})();
+</script>
+
+<script>
+{
+const C=CORE, ITEMS=C.bank(), N=ITEMS.length, LIMIT=40*60*1000;
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ORDER=['NS','LS','MX','SP','VB'];
+let st=null, tick=null;
+
+/* intro demo matrix */
+const demo=C.buildMatrix({seed:31,r:{count:['prog'],shape:['dist',1]}});let shown=false;
+const drawDemo=()=>{$('#demo').innerHTML=C.matrixSVG(demo,shown);$('#reveal').textContent=shown?'Hide answer':'Show answer'};
+drawDemo();$('#reveal').onclick=()=>{shown=!shown;drawDemo()};
+
+function show(id){['intro','test','results'].forEach(s=>$('#'+s).hidden=s!==id);$('#method').hidden=id==='test';window.scrollTo(0,0)}
+function start(){st={i:0,resp:Array(N).fill(null),times:Array(N).fill(0),t0:Date.now(),it0:0,sel:null,partShown:{}};
+  show('test');clearInterval(tick);tick=setInterval(clock,1000);clock();render()}
+function clock(){if(!st)return;const left=LIMIT-(Date.now()-st.t0);if(left<=0){finish(true);return}
+  const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);const el=$('#tTime');el.textContent=`${m}:${String(s).padStart(2,'0')} left`;el.classList.toggle('low',left<180000)}
+function render(){
+  const it=ITEMS[st.i], d=C.DOMS[it.dom], part=ORDER.indexOf(it.dom)+1;
+  $('#tDom').textContent=d[0];$('#tNum').textContent=`Item ${st.i+1} of ${N}`;$('#tProg').style.width=(st.i/N*100)+'%';
+  if(!st.partShown[it.dom]){st.partShown[it.dom]=1;
+    $('#tBody').innerHTML=`<div class="part"><div class="n">Part ${part} of 5</div><h2>${d[0]}</h2><p>${d[1]}</p><button class="btn" id="cont">Begin part ${part}</button></div>`;
+    $('#cont').onclick=render;$('#cont').focus();return}
+  st.sel=null;st.it0=Date.now();let h='',cls='';
+  if(it.kind==='text'){h=`<div class="stem${/\d · |^[A-Z] · /.test(it.stem)?'':' txt'}">${esc(it.stem)}</div>${it.q?`<div class="q">${esc(it.q)}</div>`:''}`;
+    cls=it.opts.some(o=>o.length>14)?'opts t':'opts';
+    h+=`<div class="${cls}">`+it.opts.map((o,j)=>`<button class="opt" data-j="${j}" aria-pressed="false"><span class="k">${'ABCDEF'[j]}</span>${esc(o)}</button>`).join('')+'</div>'}
+  else if(it.kind==='mx'){h=`<div class="figbox"><svg viewBox="0 0 300 300" role="img" aria-label="Matrix with the bottom-right cell missing">${C.matrixSVG(it.m,false)}</svg></div><div class="q">Which figure completes the grid?</div><div class="opts">`+
+    it.m.opts.map((o,j)=>`<button class="opt pic" data-j="${j}" aria-pressed="false" aria-label="Option ${'ABCDEF'[j]}"><span class="k">${'ABCDEF'[j]}</span>${C.optSVG(o)}</button>`).join('')+'</div>'}
+  else{h=`<div class="figbox">${C.polySVG(it.s.target)}<div class="lab">Target</div></div><div class="q">Which option is the target, only rotated?</div><div class="opts f4">`+
+    it.s.opts.map((o,j)=>`<button class="opt pic" data-j="${j}" aria-pressed="false" aria-label="Option ${'ABCD'[j]}"><span class="k">${'ABCD'[j]}</span>${C.polySVG(o)}</button>`).join('')+'</div>'}
+  h+=`<div class="acts"><button class="btn ghost" id="skip">Skip</button><button class="btn" id="next" disabled>${st.i===N-1?'Finish':'Next'}</button></div>`;
+  $('#tBody').innerHTML=h;
+  $('#tBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.j));
+  $('#skip').onclick=()=>advance(null);$('#next').onclick=()=>advance(st.sel);
+}
+function pick(j){st.sel=j;$('#tBody').querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j===j));$('#next').disabled=false}
+function advance(v){st.resp[st.i]=v;st.times[st.i]=Date.now()-st.it0;st.i++;if(st.i>=N)finish(false);else render()}
+document.addEventListener('keydown',e=>{if(!st||$('#test').hidden)return;
+  const n='123456'.indexOf(e.key),a='abcdef'.indexOf(e.key.toLowerCase());const j=n>=0?n:a;
+  const opts=$('#tBody').querySelectorAll('.opt');if(j>=0&&j<opts.length)pick(j);
+  if(e.key==='Enter'&&st.sel!==null&&document.activeElement?.id!=='skip'){e.preventDefault();advance(st.sel)}});
+
+function finish(timeout){
+  clearInterval(tick);const total=Date.now()-st.t0;
+  const scored=ITEMS.map((it,k)=>[it,st.resp[k]===it.ans]);
+  const res=C.eap(scored), sub={};
+  ORDER.forEach(d=>{const l=scored.filter(x=>x[0].dom===d);sub[d]={...C.eap(l),n:l.length,k:l.filter(x=>x[1]).length}});
+  const ceil=C.eap(ITEMS.map(it=>[it,true])).iq, floor=C.eap(ITEMS.map(it=>[it,false])).iq;
+  const ts=st.times.filter((t,k)=>st.resp[k]!==null&&t>0).sort((a,b)=>a-b);
+  const out={date:new Date().toLocaleString(),iq:Math.round(res.iq),lo:Math.round(res.iq-1.96*res.sei),hi:Math.round(res.iq+1.96*res.sei),sei:res.sei,
+    raw:scored.filter(x=>x[1]).length,sub,ceil,floor,total,timeout,skips:st.resp.filter(v=>v===null).length,
+    med:ts.length?ts[Math.floor(ts.length/2)]:0,fast:st.times.filter((t,k)=>st.resp[k]!==null&&t<3000).length,resp:st.resp.slice(),times:st.times.slice()};
+  try{const h=JSON.parse(localStorage.getItem('ri-hist')||'[]');h.push({date:out.date,iq:out.iq,lo:out.lo,hi:out.hi,raw:out.raw});localStorage.setItem('ri-hist',JSON.stringify(h.slice(-20)))}catch(e){}
+  st=null;report(out);
+}
+
+/* results */
+let last=null,ro=null;
+function report(o){last=o;show('results');
+  const pct=C.Phi((o.iq-100)/15)*100, cls=C.label(o.iq);
+  const rare=o.iq>=100?`1 in ${Math.max(2,Math.round(1/(1-pct/100))).toLocaleString()} people score this high or higher`:`${Math.round(pct)}% of people score this or lower`;
+  $('#rIQ').textContent=o.iq;
+  $('#rKV').innerHTML=[['95% interval',`${o.lo} – ${o.hi}`],['Percentile',`${pct<1?'<1':pct>99.9?'>99.9':pct>=99?pct.toFixed(1):Math.round(pct)}th`],['Classification',cls],['Rarity',rare],['Raw score',`${o.raw} of ${N} correct`],['Test range',`about ${Math.round(o.floor)} to ${Math.round(o.ceil)}`]]
+    .map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  $('#rCurveNote').textContent=`Shaded area: the ${Math.round(pct)}% of the population expected to score below you on a normal distribution (mean 100, SD 15). The band shows your 95% interval.${o.iq>=o.ceil-6?' Your score is near this test’s ceiling, so your true level may be higher than shown.':''}`;
+  const sv=$('#curve svg');if(ro)ro.disconnect();ro=new ResizeObserver(()=>curve(sv,o));ro.observe($('#curve'));
+  // subtests
+  const sc=v=>Math.max(0,Math.min(100,(v-55)/(160-55)*100));
+  $('#rSub').innerHTML=ORDER.map(d=>{const s=o.sub[d],q=Math.round(s.iq),lo=s.iq-1.96*s.sei,hi=s.iq+1.96*s.sei;
+    return `<div class="row"><span>${C.DOMS[d][0]} <span class="small">${s.k}/${s.n}</span></span><div class="track"><i class="soft" style="left:${sc(lo)}%;width:${sc(hi)-sc(lo)}%"></i><s style="left:${sc(s.iq)}%"></s><u style="left:${sc(100)}%;opacity:.3"></u></div><span class="v">${q}</span></div>`}).join('')+
+    `<p class="small">Dot = index estimate, bar = 95% interval, faint line = population mean 100. Scale 55–160.</p>`;
+  // validity
+  const mm=Math.floor(o.total/60000),ss=Math.round(o.total%60000/1000);
+  const v=[['Total time',`${mm} min ${ss} s${o.timeout?' (time limit reached)':''}`,o.timeout],['Median time per answered item',`${(o.med/1000).toFixed(1)} s`,o.med<5000],['Answers under 3 seconds',o.fast,o.fast>4],['Items skipped',o.skips,o.skips>6]];
+  const flags=v.filter(x=>x[2]).length;
+  $('#rVal').innerHTML=v.map(([k,val,f])=>`<tr><td>${k}</td><td class="n${f?' flag':''}">${esc(val)}</td></tr>`).join('')+
+    `<tr><td>Overall</td><td class="n${flags?' flag':''}">${flags?'Interpret with caution':'No validity concerns'}</td></tr>`;
+  // reference ladder
+  const L=(v)=>Math.max(0,Math.min(100,(v-55)/(175-55)*100));
+  const refs=[[70,70,'Approximate threshold used, with adaptive criteria, for intellectual disability'],[85,115,'Middle 68% of the population'],
+    [92,119,'Range of occupational average IQs, Wisconsin Longitudinal Study (Hauser 2002)'],[115,120,'Top occupational groups in that study: medicine, professors, electrical engineers, law (approx.)'],
+    [100,100,'Population mean'],[130,130,'Top ~2%: the usual giftedness cut-off and high-IQ-society entry level'],[151,151,'Average IQ of Terman’s 1920s gifted-children sample (old Stanford–Binet norms)']]
+    .sort((a,b)=>a[0]-b[0]);
+  const youRow=`<div class="row you"><span>You</span><div class="track"><i class="soft" style="left:${L(o.lo)}%;width:${L(o.hi)-L(o.lo)}%"></i><u style="left:${L(o.iq)}%"></u></div><span class="v">${o.iq}</span></div>`;
+  let placed=false;
+  $('#rRef').innerHTML=refs.map(([a,b,t])=>{let pre='';if(!placed&&o.iq<a){pre=youRow;placed=true}
+    const w=Math.max(.8,L(b)-L(a));return pre+`<div class="row"><span>${esc(t)}</span><div class="track"><i style="left:${L(a)}%;width:${w}%"></i><u style="left:${L(o.iq)}%;opacity:.5"></u></div><span class="v">${a===b?a:a+'–'+b}</span></div>`}).join('')+(placed?'':youRow)+
+    `<p class="small">Scale 55–175. Occupational figures are group averages. Within any occupation, individuals span 15–20+ points.</p>`;
+  // Cox
+  const X=v=>Math.max(0,Math.min(100,(v-90)/(215-90)*100));
+  const cox=[['Goethe','Literature',210,188],['Leibniz','Philosophy, mathematics',205,183],['Pascal','Mathematics',195,173],['Newton','Physics',190,168],['Voltaire','Literature',190,168],['Laplace','Mathematics',190,168],['Galileo','Astronomy',185,163],['Leonardo da Vinci','Art, science',180,158],['Michelangelo','Art',180,158],['Descartes','Philosophy',180,158],['Dickens','Literature',180,158],['Kant','Philosophy',175,153],['Faraday','Physics',170,148],['Lavoisier','Chemistry',170,148],['Darwin','Biology',165,143],['Mozart','Music',165,143],['Beethoven','Music',165,143],['Bach','Music',165,143],['Franklin','Science, statecraft',160,138],['Jefferson','Statecraft',160,138],['Copernicus','Astronomy',160,138],['Rembrandt','Art',155,133],['Lincoln','Statecraft',150,128],['Napoleon','Military',145,123],['Washington','Military, statecraft',140,118]];
+  $('#rCox').innerHTML=cox.map(([n,f,a,b])=>`<div class="row"><span>${n} <span class="small">${f}</span></span><div class="track"><i class="soft" style="left:${X(b)}%;width:${X(a)-X(b)}%"></i><s class="o" style="left:${X(b)}%"></s><s style="left:${X(a)}%"></s><u style="left:${X(o.iq)}%"></u></div><span class="v">${a} / ${b}</span></div>`).join('')+
+    `<p class="small">Scale 90–215. Values: Cox corrected AII estimate / Flynn-adjusted. Cox used ratio IQs on the old Stanford–Binet, so even the adjusted values are not on the same footing as modern deviation IQs.</p>`;
+  // items
+  const names={NS:'Number',LS:'Letter',MX:'Matrix',SP:'Rotation',VB:'Verbal'};
+  $('#rItems').innerHTML='<tr><th>#</th><th>Subtest</th><th>Difficulty b</th><th>Your answer</th><th>Key</th><th>Result</th><th>Time</th></tr>'+
+    ITEMS.map((it,k)=>{const r=o.resp[k],L2=it.nopt===4?'ABCD':'ABCDEF';return `<tr><td>${k+1}</td><td>${names[it.dom]}</td><td class="n">${it.b.toFixed(1)}</td><td>${r===null?'skipped':L2[r]}</td><td>${L2[it.ans]}</td><td>${r===it.ans?'✓':'✗'}</td><td class="n">${(o.times[k]/1000).toFixed(0)} s</td></tr>`}).join('');
+  hist();
+}
+function hist(){let h=[];try{h=JSON.parse(localStorage.getItem('ri-hist')||'[]')}catch(e){}
+  $('#rHist').innerHTML=h.length?'<table><tr><th>Date</th><th>IQ</th><th>95% interval</th><th>Raw</th></tr>'+h.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td class="n">${esc(x.iq)}</td><td class="n">${esc(x.lo)}–${esc(x.hi)}</td><td class="n">${esc(x.raw)}</td></tr>`).join('')+'</table><p class="small">Retakes on the same items are inflated by practice effects.</p>':'<p class="small">No earlier attempts stored.</p>'}
+function curve(svg,o){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const pl=10,pr=10,pt=34,pb=34,x0=40,x1=160;
+  const X=v=>pl+(v-x0)/(x1-x0)*(W-pl-pr),f=v=>Math.exp(-(((v-100)/15)**2)/2),Y=v=>H-pb-f(v)*(H-pt-pb);
+  let path='',shade='';for(let v=x0;v<=x1;v+=.5){path+=(v===x0?'M':'L')+X(v).toFixed(1)+','+Y(v).toFixed(1);}
+  const cut=Math.min(x1,Math.max(x0,o.iq));shade=`M${X(x0)},${H-pb}`;for(let v=x0;v<=cut;v+=.5)shade+=`L${X(v).toFixed(1)},${Y(v).toFixed(1)}`;shade+=`L${X(cut)},${H-pb}Z`;
+  const ticks=(W<520?[70,100,130]:[55,70,85,100,115,130,145]).map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${H-pb}" y2="${H-pb+5}" stroke="currentColor" opacity=".5"/><text x="${X(v)}" y="${H-pb+20}" text-anchor="middle" font-size="12" fill="var(--mute)">${v}</text>`).join('');
+  const lo=Math.max(x0,o.lo),hi=Math.min(x1,o.hi),xi=X(cut),anchor=xi>W-70?'end':xi<70?'start':'middle';
+  svg.innerHTML=`<rect x="${X(lo)}" y="${pt-6}" width="${Math.max(2,X(hi)-X(lo))}" height="${H-pb-pt+6}" fill="var(--tint)"/>
+  <path d="${shade}" fill="var(--teal)" fill-opacity=".22"/><path d="${path}" fill="none" stroke="currentColor" stroke-width="2"/>
+  <line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="currentColor" opacity=".4"/>${ticks}
+  <line x1="${xi}" x2="${xi}" y1="${pt-6}" y2="${H-pb}" stroke="var(--teal)" stroke-width="2.5"/>
+  <text x="${xi}" y="${pt-14}" text-anchor="${anchor}" font-size="14" font-weight="700" fill="var(--teal)">You · ${o.iq}</text>`;svg.style.color='var(--ink)'}
+
+$('#go').onclick=start;
+const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('q-theme',t)}catch(e){}
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=t==='dark'?'#0d1416':'#ffffff');if(last)curve($('#curve svg'),last)};
+$('#theme').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');setTheme(cur==='dark'?'light':'dark')};
+if(document.documentElement.dataset.theme)setTheme(document.documentElement.dataset.theme);
+if('serviceWorker' in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));$('#again').onclick=()=>{show('intro')};
+$('#copy').onclick=async()=>{if(!last)return;const pct=C.Phi((last.iq-100)/15)*100;
+  const t=`Quotient result: estimated IQ ${last.iq} (95% interval ${last.lo}–${last.hi}), ${Math.round(pct)}th percentile, ${C.label(last.iq)}. Raw ${last.raw}/${N}. Subtests: `+ORDER.map(d=>`${C.DOMS[d][0]} ${Math.round(last.sub[d].iq)}`).join(', ')+'. Estimate from an unnormed online test, not a clinical assessment.';
+  try{await navigator.clipboard.writeText(t);$('#copyMsg').textContent='Summary copied.'}catch(e){$('#copyMsg').textContent=t}};
+}
+</script>
+</body>
+</html>
