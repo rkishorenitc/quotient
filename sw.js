@@ -1,5 +1,5 @@
 // Quotient service worker: app shell cached on install, fonts cached on first use.
-const CACHE = 'quotient-v1';
+const CACHE = 'quotient-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
